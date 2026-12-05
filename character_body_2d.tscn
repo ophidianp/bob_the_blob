@@ -167,18 +167,17 @@ size = Vector2(13, 15)
 script = ExtResource("1_ij6vw")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2084999225]
-position = Vector2(0, -36)
+position = Vector2(0, -6)
 zoom = Vector2(5, 5)
 limit_smoothed = true
 position_smoothing_enabled = true
-position_smoothing_speed = 1.0
+position_smoothing_speed = 10.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=823844444]
 texture_filter = 3
 sprite_frames = SubResource("SpriteFrames_d75x8")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.68005115
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1973892837]
 position = Vector2(-1.5, 0.5)
