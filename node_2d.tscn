@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cyqyjxaer222c"]
+
+[ext_resource type="PackedScene" uid="uid://bltfrekvlxuwk" path="res://character_body_2d.tscn" id="1_epypp"]
+[ext_resource type="Texture2D" uid="uid://clflyd758gis6" path="res://icon.svg" id="3_epypp"]
+[ext_resource type="Script" uid="uid://cgpok3hltwwam" path="res://area_2d.gd" id="4_0hol4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gotyy"]
+size = Vector2(1018, 28)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_d75x8"]
+
+[node name="Node2D" type="Node2D" unique_id=853877313]
+
+[node name="CharacterBody2D" parent="." unique_id=1192670223 instance=ExtResource("1_epypp")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=526698213]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1791762000]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_gotyy")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=2039892632]
+position = Vector2(-0.9999924, 26)
+scale = Vector2(7.9296875, 0.2421875)
+texture = ExtResource("3_epypp")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1242192587]
+script = ExtResource("4_0hol4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=108158460]
+position = Vector2(0, 131)
+shape = SubResource("WorldBoundaryShape2D_d75x8")
