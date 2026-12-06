@@ -58,10 +58,10 @@ color = Color(0.03537588, 0.025100742, 0, 1)
 [node name="Button" type="Button" parent="." unique_id=473799454]
 texture_filter = 3
 layout_mode = 0
-offset_left = 398.0
-offset_top = 569.0
-offset_right = 821.0
-offset_bottom = 647.0
+offset_left = 386.0
+offset_top = 503.0
+offset_right = 809.0
+offset_bottom = 581.0
 size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
 theme_override_colors/font_color = Color(1, 0.9098039, 0.4745098, 1)
@@ -78,3 +78,19 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_cj1lu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_71mqq")
 text = "back"
 script = ExtResource("2_nkug2")
+
+[node name="Label" type="Label" parent="." unique_id=1856754445]
+texture_filter = 3
+layout_mode = 0
+offset_left = -156.0
+offset_top = 183.0
+offset_right = 1296.0
+offset_bottom = 391.0
+theme_override_colors/font_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_outline_color = Color(0.24536666, 0.20875889, 7.219613e-08, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_nkug2")
+theme_override_font_sizes/font_size = 38
+text = "WILL ADD SETTINGS IN FUTURE"
+horizontal_alignment = 1
+vertical_alignment = 1
