@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://ct3f6kn714wgs"]
+
+[ext_resource type="FontFile" uid="uid://c0qsin50ie8t7" path="res://assets/fonts/Daydream DEMO.otf" id="1_4abyq"]
+[ext_resource type="Script" uid="uid://bv4ikh7cpbwwo" path="res://back_setting.gd" id="2_l2nui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gc0em"]
+bg_color = Color(0.122276716, 0.099667825, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cj1lu"]
+bg_color = Color(0.27450982, 0.23137255, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71mqq"]
+bg_color = Color(0.122276716, 0.099667825, 0, 1)
+border_width_left = 24
+border_width_top = 24
+border_width_right = 24
+border_width_bottom = 24
+border_color = Color(0.27547976, 0.23333234, 0, 1)
+border_blend = true
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[node name="Control" type="Control" unique_id=1888819452]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1633514714]
+layout_mode = 0
+offset_left = -122.0
+offset_top = -119.0
+offset_right = 1360.0
+offset_bottom = 893.0
+color = Color(0.03537588, 0.025100742, 0, 1)
+
+[node name="Button" type="Button" parent="." unique_id=473799454]
+texture_filter = 3
+layout_mode = 0
+offset_left = 386.0
+offset_top = 503.0
+offset_right = 809.0
+offset_bottom = 581.0
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/font_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_pressed_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_hover_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_outline_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_4abyq")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_gc0em")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cj1lu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_71mqq")
+text = "back"
+script = ExtResource("2_l2nui")
+
+[node name="Label" type="Label" parent="." unique_id=1856754445]
+texture_filter = 3
+layout_mode = 0
+offset_left = -151.0
+offset_top = 32.0
+offset_right = 1301.0
+offset_bottom = 369.0
+theme_override_colors/font_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_outline_color = Color(0.24536666, 0.20875889, 7.219613e-08, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_4abyq")
+theme_override_font_sizes/font_size = 38
+text = "Controls:
+jump - SPace/w
+groundslam - cnrl/s
+left - a
+right - d
+sprint - shift"
+horizontal_alignment = 1
+vertical_alignment = 1

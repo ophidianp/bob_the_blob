@@ -65,4 +65,4 @@ func set_font_colour(c: Color) -> void:
 	for n in ['font_color', 'font_hover_color', 'font_pressed_color']:
 		add_theme_color_override(n,c)
 func _on_pressed() -> void:
-	get_tree().change_scene_to_file('res://node_2d.tscn')
+	get_tree().change_scene_to_file('res://help.tscn')
