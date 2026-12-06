@@ -170,6 +170,7 @@ script = ExtResource("1_ij6vw")
 position = Vector2(0, -6)
 zoom = Vector2(5, 5)
 limit_smoothed = true
+position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=823844444]

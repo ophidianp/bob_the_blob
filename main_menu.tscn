@@ -1,0 +1,213 @@
+[gd_scene format=4 uid="uid://b30wk6hnxp7mm"]
+
+[ext_resource type="FontFile" uid="uid://c0qsin50ie8t7" path="res://assets/fonts/Daydream DEMO.otf" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://xpdij73u7tci" path="res://assets/tilemaps/tilemap.png" id="1_nlkkf"]
+[ext_resource type="Script" uid="uid://dkxedt2els71v" path="res://button.gd" id="2_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://bhwej13jycamx" path="res://assets/sprites/Sprite.png" id="2_qe12f"]
+[ext_resource type="Script" uid="uid://dwufw0kuyblmr" path="res://button_4.gd" id="3_jix8l"]
+[ext_resource type="Script" uid="uid://b2inoias1iqmn" path="res://button_5.gd" id="4_glbon"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8qtwp"]
+texture = ExtResource("1_nlkkf")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_d75x8"]
+sources/0 = SubResource("TileSetAtlasSource_8qtwp")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dy7ct"]
+atlas = ExtResource("2_qe12f")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0o4t1"]
+atlas = ExtResource("2_qe12f")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0k4wn"]
+atlas = ExtResource("2_qe12f")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5v2v"]
+atlas = ExtResource("2_qe12f")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d75x8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dy7ct")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0o4t1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0k4wn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5v2v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gotyy"]
+bg_color = Color(0.122276716, 0.099667825, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e16wg"]
+bg_color = Color(0.27450982, 0.23137255, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vrkn"]
+bg_color = Color(0.122276716, 0.099667825, 0, 1)
+border_width_left = 24
+border_width_top = 24
+border_width_right = 24
+border_width_bottom = 24
+border_color = Color(0.27547976, 0.23333234, 0, 1)
+border_blend = true
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[node name="Control" type="Control" unique_id=1563860354]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=337775609]
+texture_filter = 3
+position = Vector2(886, 468.00006)
+scale = Vector2(14.1875, 14)
+tile_map_data = PackedByteArray("AAABAAAAAAABAAAAAAAAAAAAAAABAAAAAAD//wAAAAABAAAAAAD9/wAAAAABAAAAAAD8/wAAAAABAAAAAAD7/wAAAAABAAAAAAD+/wAAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_d75x8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=254448203]
+texture_filter = 3
+position = Vector2(804.00006, 356)
+scale = Vector2(14.1875, 14)
+sprite_frames = SubResource("SpriteFrames_d75x8")
+autoplay = "default"
+frame = 1
+frame_progress = 0.76183355
+
+[node name="Label" type="Label" parent="." unique_id=315560332]
+texture_filter = 3
+layout_mode = 0
+offset_left = -152.0
+offset_top = 4.0
+offset_right = 1300.0
+offset_bottom = 212.0
+theme_override_colors/font_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_outline_color = Color(0.24536666, 0.20875889, 7.219613e-08, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 98
+text = "Bob The Blob"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1800285728]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 249.0
+offset_right = 537.0
+offset_bottom = 630.0
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=379157987]
+texture_filter = 3
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/font_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_pressed_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_hover_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_outline_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_gotyy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_e16wg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7vrkn")
+text = "Play Game"
+script = ExtResource("2_7vrkn")
+
+[node name="Button4" type="Button" parent="VBoxContainer" unique_id=995856565]
+texture_filter = 3
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_pressed_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_hover_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_outline_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_gotyy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_e16wg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7vrkn")
+text = "controls"
+script = ExtResource("3_jix8l")
+
+[node name="Button5" type="Button" parent="VBoxContainer" unique_id=1438711638]
+texture_filter = 3
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_pressed_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_hover_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_outline_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_gotyy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_e16wg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7vrkn")
+text = "settings"
+script = ExtResource("4_glbon")
