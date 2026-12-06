@@ -6,6 +6,19 @@ const JUMP_VELOCITY = -300.0
 const SPRINT_SPEED = 175.0
 var current_speed = SPEED
 
+@export var tile_map_layer: TileMapLayer
+var under_water: bool = false
+const MAX_TIME_UNDER = 30.0
+var air_left = MAX_TIME_UNDER
+var dead = false
+
+
+func check_if_under() -> bool:
+	if tile_map_layer == null:
+		return false
+	var cell := tile_map_layer.local_to_map(tile_map_layer.to_local(global_position))
+	var data := tile_map_layer.get_cell_tile_data(cell)
+	return data != null and data.get_custom_data("under_water")
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -44,12 +57,19 @@ func _physics_process(delta: float) -> void:
 		$AnimatedSprite2D.flip_h = false
 	if not is_on_floor() and Input.is_action_just_pressed("crouch"):
 		velocity.y += 200.0
+	under_water = check_if_under()
+	if under_water:
+		air_left -= delta
+		if air_left <= 0 and not dead:
+			dead = true
+	else:
+		air_left = MAX_TIME_UNDER
+	if dead:
+		get_tree().call_deferred("reload_current_scene")
 
 	move_and_slide()
-
-
-
-
-
+	
+	
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	get_tree().call_deferred("reload_current_scene")
+	if body == self:
+		dead = true
