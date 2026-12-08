@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://wwq0rndwffit" path="res://pause.tscn" id="4_kdubu"]
 [ext_resource type="Texture2D" uid="uid://xpdij73u7tci" path="res://assets/tilemaps/tilemap.png" id="4_q6r6c"]
 [ext_resource type="Script" uid="uid://bdp03elfv321l" path="res://pause.gd" id="5_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://c7hxwrfm4tgkv" path="res://enemy.tscn" id="6_kdubu"]
+[ext_resource type="Script" uid="uid://cr6gwowmfxi0u" path="res://enemy.gd" id="7_d21ai"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_epypp"]
 texture = ExtResource("4_q6r6c")
@@ -111,6 +113,7 @@ position = Vector2(0, -1)
 tile_map_layer = NodePath("../TileMapLayer")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1242192587]
+position = Vector2(-207, 17)
 script = ExtResource("4_0hol4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=108158460]
@@ -121,6 +124,11 @@ shape = SubResource("WorldBoundaryShape2D_d75x8")
 
 [node name="pause" parent="CanvasLayer" unique_id=1279359036 instance=ExtResource("4_kdubu")]
 process_mode = 3
+visible = false
 script = ExtResource("5_q6r6c")
+
+[node name="enemy" parent="." unique_id=1574146585 instance=ExtResource("6_kdubu")]
+position = Vector2(145, 7)
+script = ExtResource("7_d21ai")
 
 [connection signal="body_entered" from="Area2D" to="CharacterBody2D" method="_on_area_2d_body_entered"]

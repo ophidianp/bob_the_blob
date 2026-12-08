@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c7hxwrfm4tgkv"]
+
+[ext_resource type="Script" uid="uid://cr6gwowmfxi0u" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://biqnkwsgss1sq" path="res://assets/sprites/enemy.png" id="1_7k104"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gotyy"]
+size = Vector2(10, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d75x8"]
+size = Vector2(10, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gyqm"]
+atlas = ExtResource("1_7k104")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qi2p4"]
+atlas = ExtResource("1_7k104")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iifgy"]
+atlas = ExtResource("1_7k104")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epg4t"]
+atlas = ExtResource("1_7k104")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gotyy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gyqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qi2p4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iifgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epg4t")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="enemy" type="CharacterBody2D" unique_id=1574146585]
+script = ExtResource("1_4gyqm")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1026426926]
+shape = SubResource("RectangleShape2D_gotyy")
+
+[node name="stomp area" type="Area2D" parent="." unique_id=227087667 groups=["player"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stomp area" unique_id=1572965386]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_d75x8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=750597913]
+texture_filter = 3
+position = Vector2(0, -2.9802322e-08)
+sprite_frames = SubResource("SpriteFrames_gotyy")
+animation = &"walk"
+autoplay = "walk"
+frame = 2
+frame_progress = 0.44516864
+
+[connection signal="body_entered" from="stomp area" to="." method="_on_stomp_area_body_entered"]

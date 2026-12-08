@@ -5,6 +5,7 @@ const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
 const SPRINT_SPEED = 175.0
 var current_speed = SPEED
+var ground_slam = false
 
 @export var tile_map_layer: TileMapLayer
 var under_water: bool = false
@@ -57,6 +58,9 @@ func _physics_process(delta: float) -> void:
 		$AnimatedSprite2D.flip_h = false
 	if not is_on_floor() and Input.is_action_just_pressed("crouch"):
 		velocity.y += 200.0
+		ground_slam = true
+	if is_on_floor():
+		ground_slam = false
 	under_water = check_if_under()
 	if under_water:
 		air_left -= delta
