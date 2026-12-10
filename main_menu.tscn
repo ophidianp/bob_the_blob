@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bhwej13jycamx" path="res://assets/sprites/Sprite.png" id="2_qe12f"]
 [ext_resource type="Script" uid="uid://dwufw0kuyblmr" path="res://button_4.gd" id="3_jix8l"]
 [ext_resource type="Script" uid="uid://b2inoias1iqmn" path="res://button_5.gd" id="4_glbon"]
+[ext_resource type="Script" uid="uid://dre5aiptctpon" path="res://button_quit.gd" id="4_qe12f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nlkkf"]
 texture = ExtResource("1_nlkkf")
@@ -168,6 +169,30 @@ sprite_frames = SubResource("SpriteFrames_d75x8")
 autoplay = "default"
 frame = 1
 frame_progress = 0.76183355
+
+[node name="Button" type="Button" parent="." unique_id=864966737]
+texture_filter = 3
+layout_mode = 0
+offset_left = 729.0
+offset_top = 569.0
+offset_right = 1152.0
+offset_bottom = 647.0
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/font_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9098039, 0.4745098, 1)
+theme_override_colors/font_pressed_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_hover_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_colors/font_outline_color = Color(0.7137255, 0.6156863, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_gotyy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_e16wg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7vrkn")
+text = "Quit"
+script = ExtResource("4_qe12f")
 
 [node name="Label" type="Label" parent="." unique_id=315560332]
 texture_filter = 3

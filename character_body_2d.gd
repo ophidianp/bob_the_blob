@@ -21,6 +21,11 @@ func check_if_under() -> bool:
 	var data := tile_map_layer.get_cell_tile_data(cell)
 	return data != null and data.get_custom_data("under_water")
 
+func _ready() -> void:
+	$O2_Bar.max_value = MAX_TIME_UNDER
+
+
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -63,11 +68,14 @@ func _physics_process(delta: float) -> void:
 		ground_slam = false
 	under_water = check_if_under()
 	if under_water:
+		$O2_Bar.visible = true
+		$O2_Bar.value = air_left
 		air_left -= delta
 		if air_left <= 0 and not dead:
 			dead = true
 	else:
 		air_left = MAX_TIME_UNDER
+		$O2_Bar.visible = false
 	if dead:
 		get_tree().call_deferred("reload_current_scene")
 
