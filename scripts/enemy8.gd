@@ -11,9 +11,9 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	if position.x >= 223:
+	if position.x >= -1048:
 		dir = -1
-	if position.x <= -207:
+	if position.x <= -1078:
 		dir = 1
 	
 	# Handle jump.
@@ -31,3 +31,8 @@ func _physics_process(delta: float) -> void:
 func _on_stomp_area_body_entered(body: Node2D) -> void:
 	if "ground_slam" in body and body.ground_slam:
 		queue_free()
+
+
+func _on_kill_area_body_entered(body: Node2D) -> void:
+	if "ground_slam" in body and not body.ground_slam:
+		body.dead = true

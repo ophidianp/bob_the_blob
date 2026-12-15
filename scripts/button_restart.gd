@@ -68,5 +68,6 @@ func set_font_colour(c: Color) -> void:
 		add_theme_color_override(n,c)
 		
 func _on_pressed() -> void:
-	get_tree().change_scene_to_file('res://main_menu.tscn')
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 		

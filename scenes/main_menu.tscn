@@ -2,11 +2,11 @@
 
 [ext_resource type="FontFile" uid="uid://c0qsin50ie8t7" path="res://assets/fonts/Daydream DEMO.otf" id="1_06t4h"]
 [ext_resource type="Texture2D" uid="uid://xpdij73u7tci" path="res://assets/tilemaps/tilemap.png" id="1_nlkkf"]
-[ext_resource type="Script" uid="uid://dkxedt2els71v" path="res://button.gd" id="2_7vrkn"]
+[ext_resource type="Script" uid="uid://dkxedt2els71v" path="res://scripts/button.gd" id="2_7vrkn"]
 [ext_resource type="Texture2D" uid="uid://bhwej13jycamx" path="res://assets/sprites/Sprite.png" id="2_qe12f"]
-[ext_resource type="Script" uid="uid://dwufw0kuyblmr" path="res://button_4.gd" id="3_jix8l"]
-[ext_resource type="Script" uid="uid://b2inoias1iqmn" path="res://button_5.gd" id="4_glbon"]
-[ext_resource type="Script" uid="uid://dre5aiptctpon" path="res://button_quit.gd" id="4_qe12f"]
+[ext_resource type="Script" uid="uid://dwufw0kuyblmr" path="res://scripts/button_4.gd" id="3_jix8l"]
+[ext_resource type="Script" uid="uid://b2inoias1iqmn" path="res://scripts/button_5.gd" id="4_glbon"]
+[ext_resource type="Script" uid="uid://dre5aiptctpon" path="res://scripts/button_quit.gd" id="4_qe12f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nlkkf"]
 texture = ExtResource("1_nlkkf")

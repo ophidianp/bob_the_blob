@@ -4,10 +4,16 @@ extends CharacterBody2D
 const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
 const SPRINT_SPEED = 175.0
+const WATER_GRAVITY = 0.3
+const WATER_SINK_SPEED = 60.0
+const SWIM_VELOCITY = -150.0
+
 var current_speed = SPEED
 var ground_slam = false
 
 @export var tile_map_layer: TileMapLayer
+@export var death_screen: Control
+
 var under_water: bool = false
 const MAX_TIME_UNDER = 30.0
 var air_left = MAX_TIME_UNDER
@@ -29,13 +35,21 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
-		velocity += get_gravity() * delta
-		$AnimatedSprite2D.play("jump")
+		if under_water:
+			velocity += get_gravity() * WATER_GRAVITY * delta
+			$AnimatedSprite2D.play("jump")
+		else:
+			velocity += get_gravity() * delta
+			$AnimatedSprite2D.play("jump")
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-		$AnimatedSprite2D.play("jump")
+	if Input.is_action_just_pressed("jump"):
+		if is_on_floor():
+			velocity.y = JUMP_VELOCITY
+			$AnimatedSprite2D.play("jump")
+		elif under_water:
+			velocity.y = SWIM_VELOCITY
+			$AnimatedSprite2D.play("jump")
 		
 	#if Input.is_action_just_pressed("crouch") and is_on_floor():
 		#$CollisionShape2D.shape.size = Vector2(32, 24)
@@ -77,7 +91,8 @@ func _physics_process(delta: float) -> void:
 		air_left = MAX_TIME_UNDER
 		$O2_Bar.visible = false
 	if dead:
-		get_tree().call_deferred("reload_current_scene")
+		get_tree().paused = true
+		death_screen.show()
 
 	move_and_slide()
 	

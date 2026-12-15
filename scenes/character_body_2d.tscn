@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bltfrekvlxuwk"]
 
-[ext_resource type="Script" uid="uid://b5m5ck21b4rlm" path="res://character_body_2d.gd" id="1_ij6vw"]
+[ext_resource type="Script" uid="uid://b5m5ck21b4rlm" path="res://scripts/character_body_2d.gd" id="1_ij6vw"]
 [ext_resource type="Texture2D" uid="uid://bhwej13jycamx" path="res://assets/sprites/Sprite.png" id="2_ghijl"]
 [ext_resource type="Texture2D" uid="uid://bp0pwcwnggkjj" path="res://assets/sprites/Sprite_run.png" id="3_ghijl"]
 
@@ -161,7 +161,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d75x8"]
-size = Vector2(13, 16)
+size = Vector2(13, 15)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gotyy"]
 bg_color = Color(0.37254903, 0.37254903, 0.37254903, 0)
@@ -196,7 +196,7 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1973892837]
-position = Vector2(-1.5, 0)
+position = Vector2(-1.5, 0.5)
 shape = SubResource("RectangleShape2D_d75x8")
 
 [node name="O2_Bar" type="ProgressBar" parent="." unique_id=1033032832]

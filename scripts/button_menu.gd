@@ -38,6 +38,7 @@ func _ready() -> void:
 	set_font_colour(font_colours[DRAW_NORMAL])
 	pressed.connect(_on_pressed)
 
+
 func _process(delta: float) -> void:
 	pivot_offset = size / 2
 	var mode := get_draw_mode()
@@ -65,5 +66,7 @@ func animate_to(mode: int) -> void:
 func set_font_colour(c: Color) -> void:
 	for n in ['font_color', 'font_hover_color', 'font_pressed_color']:
 		add_theme_color_override(n,c)
+		
 func _on_pressed() -> void:
-	get_tree().change_scene_to_file('res://settings.tscn')
+	get_tree().paused = false
+	get_tree().change_scene_to_file('res://scenes/main_menu.tscn')
