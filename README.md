@@ -16,4 +16,4 @@ free copies to donators. That project will be closed source, this is open source
 
 ## License
 
-MIT License, see LICENSE for more
+MIT License, see [LICENSE](LICENSE) for more
