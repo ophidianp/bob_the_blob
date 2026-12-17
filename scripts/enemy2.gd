@@ -4,7 +4,7 @@ extends CharacterBody2D
 const SPEED = 30.0
 const JUMP_VELOCITY = -400.0
 var dir = 1
-
+const GROW_AMOUNT = 0.1
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -27,12 +27,12 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-
 func _on_stomp_area_body_entered(body: Node2D) -> void:
 	if "ground_slam" in body and body.ground_slam:
 		queue_free()
-
+		body.grow()
 
 func _on_kill_area_body_entered(body: Node2D) -> void:
 	if "ground_slam" in body and not body.ground_slam:
 		body.dead = true
+		
